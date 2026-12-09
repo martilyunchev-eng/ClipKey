@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: macos-15
@@ -40,3 +43,11 @@ jobs:
         with:
           name: ClipKey-ipa
           path: ClipKey.ipa
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: ClipKey
+          files: ClipKey.ipa
+          make_latest: true
